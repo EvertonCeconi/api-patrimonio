@@ -363,7 +363,7 @@ export class EquipmentsService implements OnModuleDestroy {
         if (action.action === 'update') {
           await this.prisma.equipment.update({
             where: { id: action.record.id },
-            data: sanitized as Prisma.EquipmentUpdateInput,
+            data: sanitized,
           });
           updated++;
         } else if (action.action === 'error') {
