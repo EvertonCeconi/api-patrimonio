@@ -10,7 +10,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -48,7 +48,7 @@ services:
         condition: service_started
 
   backup:
-    image: postgres:15
+    image: postgres:15-alpine
     container_name: backup_patrimonio
     restart: unless-stopped
     volumes:
@@ -63,8 +63,8 @@ services:
       - postgres
     command: >
       sh -c "
-        echo '0 3 * * * /backup.sh' > /etc/crontabs/root &&
-        crond -f -l 2
+        echo '0 3 * * * /bin/sh /backup.sh > /proc/1/fd/1 2>&1' > /etc/crontabs/root &&
+        exec crond -f -l 2
       "
 
   prisma-studio:

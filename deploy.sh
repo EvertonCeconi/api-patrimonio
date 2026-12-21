@@ -28,7 +28,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 
 log "Aguardando API responder..."
 for i in $(seq 1 30); do
-  if curl -sf http://localhost:3210/health > /dev/null 2>&1; then
+  if [ "$(docker inspect -f '{{.State.Health.Status}}' api_patrimonio 2>/dev/null)" = "healthy" ]; then
     log "API pronta!"
     break
   fi
@@ -49,4 +49,3 @@ docker image prune -f
 log "Deploy finalizado com sucesso!"
 echo ""
 echo -e "  ${GREEN}Frontend:${NC} http://$(hostname -I | awk '{print $1}'):1010"
-echo -e "  ${GREEN}API:${NC}      http://$(hostname -I | awk '{print $1}'):3210"
