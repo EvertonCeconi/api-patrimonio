@@ -1,5 +1,7 @@
 COMPOSE_FILE = docker-compose.prod.yml
 
+export TZ := $(shell timedatectl show -p Timezone --value 2>/dev/null || echo America/Sao_Paulo)
+
 COMPOSE_DEV_FILE = docker-compose.yml
 
 .PHONY: deploy logs backup restore psql test lint typecheck help
